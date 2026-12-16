@@ -121,6 +121,7 @@ updating, and troubleshooting, see **[SETUP.md](SETUP.md)**.
 
 ```bash
 # Python tests
+python3 -m pip install -r requirements-dev.txt
 python3 -m unittest discover -s tests
 
 # Desktop UI checks and build

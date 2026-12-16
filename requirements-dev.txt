@@ -1,0 +1,2 @@
+# Test-only dependency supplied by Hermes at runtime; pinned for CI reproducibility.
+fastapi==0.133.1
