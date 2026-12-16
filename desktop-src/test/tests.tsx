@@ -180,6 +180,10 @@ describe('Husain stylesheet guardrails', () => {
     assert.match(MAILBOX_STYLESHEET, /@media \(prefers-reduced-motion: reduce\)/)
     assert.match(MAILBOX_STYLESHEET, /@media \(max-width: 760px\)/)
     assert.match(MAILBOX_STYLESHEET, /grid-template-columns: 1fr/)
+    assert.match(
+      MAILBOX_STYLESHEET,
+      /\.mb-ai-compose-row input\.mb-input\s*\{[^}]*flex:\s*0 0 auto;/
+    )
   })
 })
 

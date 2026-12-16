@@ -2815,6 +2815,12 @@ export const MAILBOX_STYLESHEET = `
     align-items: stretch;
   }
 
+  .mb-ai-compose-row input.mb-input {
+    flex: 0 0 auto;
+    width: 100%;
+    height: 36px;
+  }
+
   .mb-ai-compose-row .mb-select,
   .mb-ai-compose-row .mb-btn {
     width: 100%;
