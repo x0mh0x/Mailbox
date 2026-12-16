@@ -1,0 +1,22 @@
+manifest_version: 2
+name: mailbox
+version: "0.8.0"
+requires_hermes: ">=1.0.4"
+description: >-
+  Mailbox client inside Hermes Agent with read, search, conversations,
+  attachments, rich-text compose, AI summarize/reply/improve/thread-summary,
+  smart compose, natural-language search, inbox digest, translation, quick
+  replies, subject suggestions, labels, flags, folder moves, draft resume,
+  keyboard shortcuts, automatic mark-read-on-open, message actions, drafts,
+  reply, forward, and guarded sending through Zoho Mail MCP. Includes
+  cross-restart send-idempotency, recipient autocomplete, and Open in Zoho.
+  Styled with the Husain Obsidian & Alabaster design system.
+author: Husain
+tags: [email, zoho, mcp, mailbox, bento]
+provides_tools:
+  - mailbox_probe
+  - mailbox_status
+  - mailbox_list_folders
+  - mailbox_list_messages
+  - mailbox_get_message
+provides_hooks: []

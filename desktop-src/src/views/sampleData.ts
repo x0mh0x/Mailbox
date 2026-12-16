@@ -1,0 +1,398 @@
+import type {
+  MailAccount,
+  MailAttachment,
+  MailContact,
+  MailConversation,
+  MailFolder,
+  InboxDigest,
+  MailDraft,
+  MailLabel,
+  MailMessageDetail,
+  MailMessageSummary,
+  MailSummary,
+  ThreadSummary,
+  TranslationResult,
+} from '../api/types'
+import type { MailboxViewActions, MailboxViewState } from './useMailbox'
+
+export const SAMPLE_ACCOUNTS: MailAccount[] = [
+  {
+    accountId: 'primary',
+    email: 'primary@example.com',
+    displayName: 'Primary account',
+    isPrimary: true,
+    webmailBase: 'https://mail.zoho.in',
+  },
+]
+
+export const SAMPLE_FOLDERS: MailFolder[] = [
+  { id: 'f-inbox', name: 'Inbox', type: 'Inbox', icon: 'inbox' },
+  { id: 'f-drafts', name: 'Drafts', type: 'Drafts', icon: 'draft' },
+  { id: 'f-sent', name: 'Sent', type: 'Sent', icon: 'send' },
+  { id: 'f-archive', name: 'Archive', type: 'Archive', icon: 'archive' },
+  { id: 'f-spam', name: 'Spam', type: 'Spam', icon: 'spam' },
+  { id: 'f-trash', name: 'Trash', type: 'Trash', icon: 'trash' },
+]
+
+export const SAMPLE_CONTACTS: MailContact[] = [
+  { name: 'Avery Stone', email: 'avery.stone@example.com' },
+  { name: 'Jordan Lee', email: 'jordan.lee@example.com' },
+  { name: 'Mina Patel', email: 'mina.patel@example.com' },
+]
+
+export const SAMPLE_MESSAGES: MailMessageSummary[] = [
+  {
+    id: 'm1',
+    threadId: 'th-1',
+    folderId: 'f-inbox',
+    subject: 'Q4 roadmap review notes',
+    snippet: 'Thanks for joining. Here are the decisions we made and the owners for each.',
+    senderName: 'Avery Stone',
+    senderEmail: 'avery.stone@example.com',
+    toAddress: 'primary@example.com',
+    ccAddress: '',
+    receivedAt: Date.now() - 12 * 60 * 1000,
+    unread: true,
+    hasAttachment: true,
+    hasInline: false,
+    size: 2048,
+    priority: '1',
+  },
+  {
+    id: 'm2',
+    folderId: 'f-inbox',
+    subject: 'Weekly summary is ready',
+    snippet: 'You closed 14 tasks and 3 plugin updates were installed this week.',
+    senderName: 'Hermes Agent',
+    senderEmail: 'agent@hermes.local',
+    toAddress: 'primary@example.com',
+    ccAddress: '',
+    receivedAt: Date.now() - 44 * 60 * 1000,
+    unread: true,
+    hasAttachment: false,
+    hasInline: false,
+    size: 1024,
+    priority: '1',
+  },
+  {
+    id: 'm3',
+    folderId: 'f-inbox',
+    subject: 'Invoice 2041 attached',
+    snippet: 'Please find the invoice for November. Payment is due in 14 days.',
+    senderName: 'Jordan Lee',
+    senderEmail: 'jordan.lee@example.com',
+    toAddress: 'primary@example.com',
+    ccAddress: '',
+    receivedAt: Date.now() - 26 * 60 * 60 * 1000,
+    unread: false,
+    hasAttachment: true,
+    hasInline: false,
+    size: 4096,
+    priority: '1',
+  },
+  {
+    id: 'm4',
+    folderId: 'f-inbox',
+    subject: 'Lunch on Thursday?',
+    snippet: 'There is a new place near the office. Want to try it at 12:30?',
+    senderName: 'Mina Patel',
+    senderEmail: 'mina.patel@example.com',
+    toAddress: 'primary@example.com',
+    ccAddress: '',
+    receivedAt: Date.now() - 28 * 60 * 60 * 1000,
+    unread: false,
+    hasAttachment: false,
+    hasInline: false,
+    size: 512,
+    priority: '1',
+  },
+  {
+    id: 'm5',
+    folderId: 'f-inbox',
+    subject: 'New icon set for review',
+    snippet: 'The updated icon set is in the shared folder. Feedback by Wednesday.',
+    senderName: 'Design Team',
+    senderEmail: 'design@example.com',
+    toAddress: 'primary@example.com',
+    ccAddress: '',
+    receivedAt: Date.now() - 3 * 24 * 60 * 60 * 1000,
+    unread: false,
+    hasAttachment: false,
+    hasInline: false,
+    size: 1536,
+    priority: '1',
+  },
+]
+
+export const SAMPLE_DETAIL: MailMessageDetail = {
+  ...SAMPLE_MESSAGES[0],
+  bodyMode: 'html',
+  bodyHtml:
+    '<p>Thanks for joining the review today. We agreed to ship the marketplace before the end of the quarter and move the mobile beta to January.</p>' +
+    '<p>Owners are in the shared document. The one open item is the design handoff date: can you confirm it by Friday so the build team can lock the milestone?</p>' +
+    '<blockquote>Decision: keep the release scope focused on the marketplace, and revisit the mobile beta schedule after the holiday freeze.</blockquote>' +
+    '<p>I also pulled the follow-up questions into a short list below so nothing gets lost between threads.</p>',
+  bodyText:
+    'Thanks for joining the review today. We agreed to ship the marketplace before the end of the quarter and move the mobile beta to January.\n\nOwners are in the shared document. The one open item is the design handoff date: can you confirm it by Friday so the build team can lock the milestone?',
+  bodyTruncated: false,
+  blockedImageCount: 0,
+  imagesLoaded: false,
+}
+
+export const SAMPLE_LABELS: MailLabel[] = [
+  { id: 'l1', name: 'Work' },
+  { id: 'l2', name: 'Follow-up' },
+]
+
+export const SAMPLE_DRAFT: MailDraft = {
+  draftId: 'draft-1',
+  messageId: 'draft-1',
+  to: ['friend@example.com'],
+  cc: [],
+  bcc: [],
+  subject: 'Draft subject',
+  content: 'Draft body',
+  contentType: 'plaintext',
+  bodyTruncated: false,
+  attachments: [{ id: 'att-1', name: 'note.txt', size: 12 }],
+}
+
+export const SAMPLE_DIGEST: InboxDigest = {
+  tldr: 'One unread email asks you to confirm the design handoff date by Friday.',
+  highlights: ['Avery shared the Q4 roadmap decisions and needs a handoff confirmation.'],
+  actionItems: ['Confirm the design handoff date by Friday.'],
+  dates: ['Friday'],
+  provider: 'test-provider',
+  model: 'test-model',
+}
+
+export const SAMPLE_TRANSLATION: TranslationResult = {
+  messageId: 'm1',
+  text: 'Merci de confirmer la date de remise du design d’ici vendredi.',
+  targetLanguage: 'French',
+  provider: 'test-provider',
+  model: 'test-model',
+}
+
+export const SAMPLE_QUICK_REPLIES = [
+  'Friday works — I’ll confirm the handoff.',
+  'Can we move the handoff to Monday?',
+  'Let me check and get back to you.',
+]
+
+export const SAMPLE_SUBJECT_LINES = [
+  'Design handoff confirmation',
+  'Q4 roadmap handoff date',
+  'Confirming Friday handoff',
+]
+
+export const SAMPLE_SUMMARY: MailSummary = {
+  tldr: 'Avery shared the Q4 roadmap decisions and asked you to confirm the design handoff date by Friday.',
+  keyPoints: [
+    'The marketplace ships before the end of the quarter.',
+    'The mobile beta moves to January.',
+    'The design handoff date is the only open item.',
+  ],
+  actionItems: ['Confirm the design handoff date by Friday.'],
+  dates: ['Friday'],
+  provider: 'test-provider',
+  model: 'test-model',
+}
+
+export const SAMPLE_THREAD_SUMMARY: ThreadSummary = {
+  tldr: 'Avery shared the Q4 roadmap decisions and you agreed the design handoff happens Friday while the release stays on December 20.',
+  keyPoints: [
+    'The marketplace ships before the end of the quarter.',
+    'The mobile beta moves to January.',
+  ],
+  actionItems: ['Send the design handoff package by Friday.'],
+  dates: ['Friday', 'December 20'],
+  pending: 'Awaiting Avery’s confirmation of the handoff package.',
+  provider: 'test-provider',
+  model: 'test-model',
+}
+
+export const SAMPLE_ATTACHMENTS: MailAttachment[] = [
+  { id: 'att-1', name: 'roadmap-notes.pdf', size: 18432, inline: false },
+]
+
+export const SAMPLE_CONVERSATION: MailConversation = {
+  threadId: 'th-1',
+  info: {
+    threadId: 'th-1',
+    subject: 'Q4 roadmap review notes',
+    summary: 'Thanks for joining the review today.',
+    count: 2,
+    unreadCount: 1,
+    unread: true,
+    hasAttachment: true,
+    sender: 'Avery Stone',
+    senderAddress: 'avery.stone@example.com',
+    flagged: false,
+  },
+  messages: [
+    SAMPLE_MESSAGES[0]!,
+    {
+      ...SAMPLE_MESSAGES[1]!,
+      id: 'm1-reply',
+      threadId: 'th-1',
+      subject: 'Re: Q4 roadmap review notes',
+      senderName: 'Primary account',
+      senderEmail: 'primary@example.com',
+      unread: false,
+      snippet: 'Confirmed — Friday works for the design handoff.',
+    },
+  ],
+  nextPageToken: null,
+}
+
+export function createSampleState(): MailboxViewState {
+  return {
+    accounts: SAMPLE_ACCOUNTS,
+    selectedAccountId: 'primary',
+    folders: SAMPLE_FOLDERS,
+    selectedFolderId: 'f-inbox',
+    messages: SAMPLE_MESSAGES,
+    nextPageToken: null,
+    selectedMessageId: 'm1',
+    selectedMessage: SAMPLE_DETAIL,
+    filter: 'all',
+    searchFilters: {
+      text: '',
+      from: '',
+      dateFrom: '',
+      dateTo: '',
+      folderId: '',
+      status: '',
+      hasAttachment: false,
+    },
+    advancedSearchOpen: false,
+    searchActive: false,
+    searchLoading: false,
+    searchError: null,
+    conversationOpen: false,
+    conversationLoading: false,
+    conversationError: null,
+    conversation: null,
+    attachments: SAMPLE_ATTACHMENTS,
+    attachmentsLoading: false,
+    attachmentsError: null,
+    attachmentBusy: null,
+    attachmentNotice: null,
+    summary: null,
+    summaryLoading: false,
+    summaryError: null,
+    threadSummary: null,
+    threadSummaryLoading: false,
+    threadSummaryError: null,
+    bootLoading: false,
+    messagesLoading: false,
+    loadingMore: false,
+    loadingDetail: false,
+    error: null,
+    detailError: null,
+    actionError: null,
+    actionBusy: null,
+    contacts: SAMPLE_CONTACTS,
+    labels: SAMPLE_LABELS,
+    labelsLoading: false,
+    labelsError: null,
+    organizeOpen: false,
+    aiSearchLoading: false,
+    aiSearchError: null,
+    searchExplanation: null,
+    digest: null,
+    digestLoading: false,
+    digestError: null,
+    translateOpen: false,
+    translateLanguage: 'English',
+    translation: null,
+    translationLoading: false,
+    translationError: null,
+    quickReplies: null,
+    quickRepliesLoading: false,
+    quickRepliesError: null,
+  }
+}
+
+export const SAMPLE_ACTIONS: MailboxViewActions = {
+  refresh: () => {},
+  loadMore: () => {},
+  selectAccount: () => {},
+  selectFolder: () => {},
+  selectMessage: () => {},
+  setFilter: () => {},
+  setSearchText: () => {},
+  setSearchFilter: () => {},
+  toggleAdvancedSearch: () => {},
+  runSearch: () => {},
+  clearSearch: () => {},
+  toggleConversation: () => {},
+  reloadConversation: () => {},
+  markThreadRead: () => {},
+  downloadAttachment: () => {},
+  dismissAttachmentNotice: () => {},
+  uploadAttachment: async () => null,
+  summarize: () => {},
+  dismissSummary: () => {},
+  draftReply: async (messageId) => ({
+    messageId,
+    draft: {
+      text: 'Thanks — Friday works for the handoff.',
+      intent: 'agree',
+      tone: 'professional',
+      length: 'standard',
+      provider: 'test-provider',
+      model: 'test-model',
+    },
+  }),
+  summarizeThread: () => {},
+  dismissThreadSummary: () => {},
+  improveDraft: async (options) => ({
+    text: options.text,
+    action: options.action,
+    tone: options.tone ?? '',
+    provider: 'test-provider',
+    model: 'test-model',
+  }),
+  loadImages: () => {},
+  openInZoho: () => {},
+  markRead: () => {},
+  archive: () => {},
+  trash: () => {},
+  restore: () => {},
+  dismissActionError: () => {},
+  saveDraft: async () => ({}),
+  sendMail: async () => ({ idempotencyKey: 'sample', replayed: false }),
+  replyMail: async () => ({ idempotencyKey: 'sample', replayed: false }),
+  forwardMail: async () => ({ idempotencyKey: 'sample', replayed: false }),
+  toggleOrganize: () => {},
+  closeOrganize: () => {},
+  moveSelected: () => {},
+  applyFlagToSelected: () => {},
+  applyLabelsToSelected: () => {},
+  createLabel: async (name) => ({ id: 'l-new', name }),
+  editDraft: () => {},
+  aiSearch: () => {},
+  summarizeInbox: () => {},
+  dismissDigest: () => {},
+  toggleTranslate: () => {},
+  setTranslateLanguage: () => {},
+  translateSelected: () => {},
+  dismissTranslation: () => {},
+  suggestQuickReplies: () => {},
+  dismissQuickReplies: () => {},
+  smartCompose: async (options) => ({
+    subject: 'Sample subject',
+    body: options.prompt,
+    tone: options.tone,
+    length: options.length,
+    provider: 'test-provider',
+    model: 'test-model',
+  }),
+  suggestSubjects: async () => ({
+    subjects: ['Sample subject'],
+    provider: 'test-provider',
+    model: 'test-model',
+  }),
+}

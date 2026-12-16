@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / generated build intermediates
+desktop-src/node_modules/
+desktop-src/dist/
+desktop-src/test-dist/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+send-ledger.json
+
+# Local logs and editor files
+*.log
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,6 @@
+{
+  "name": "mailbox",
+  "label": "Mailbox",
+  "version": "0.6.0",
+  "api": "plugin_api.py"
+}
